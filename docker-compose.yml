@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  web:
+    build:
+      context: ./Ormatura_server  # путь к твоему серверу
+      dockerfile: Dockerfile
+    image: ormatura_server_web
+    container_name: ormatura_server
+    ports:
+      - "8000:8000"  # локальный доступ для тестов
+    volumes:
+      - ./Ormatura_server/server/app/DATABASE_MESSENGER:/app/DATABASE_MESSENGER
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - VIRTUAL_HOST=ormatura.ru,www.ormatura.ru
+      - VIRTUAL_PORT=8000
+      - LETSENCRYPT_HOST=ormatura.ru,www.ormatura.ru
+      - LETSENCRYPT_EMAIL=romalexprokh@gmail.com
+
+  bot:
+    build:
+      context: ./Ormatura_client
+      dockerfile: Dockerfile
+    container_name: ormatura_bot
+    restart: unless-stopped
+    depends_on:
+      - web
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: ormatura_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/letsencrypt/live/ormatura.ru:ro   # <- вот сюда монтируем файлы
+    depends_on:
+      - web
+    restart: unless-stopped
