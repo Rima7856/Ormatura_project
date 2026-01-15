@@ -1,6 +1,7 @@
 Ormatura_client
 Ormatura_server
 .idea
+certs
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
