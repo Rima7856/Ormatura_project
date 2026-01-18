@@ -14,9 +14,9 @@ services:
     restart: unless-stopped
     environment:
       - PYTHONUNBUFFERED=1
-      - VIRTUAL_HOST=ormatura.ru,www.ormatura.ru
+      - VIRTUAL_HOST=ormatura.ru, www.ormatura.ru, api.ormatura.ru
       - VIRTUAL_PORT=8000
-      - LETSENCRYPT_HOST=ormatura.ru,www.ormatura.ru
+      - LETSENCRYPT_HOST=ormatura.ru, www.ormatura.ru, api.ormatura.ru
       - LETSENCRYPT_EMAIL=romalexprokh@gmail.com
     networks:
       - ormatura_network
