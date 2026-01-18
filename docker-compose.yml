@@ -30,6 +30,8 @@ services:
       - ormatura_server
     env_file:
       - ./Ormatura_client/.env
+    environment:
+      - IN_DOCKER=1
     restart: unless-stopped
     networks:
       - ormatura_network
