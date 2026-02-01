@@ -8,7 +8,7 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./Ormatura_server/server/app/DATABASE_MESSENGER:/app/DATABASE_MESSENGER
+      - ./Ormatura_server/DATABASE_MESSENGER:/app/DATABASE_MESSENGER
     env_file:
       - ./Ormatura_server/.env
     restart: unless-stopped
