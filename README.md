@@ -1,2 +1,6 @@
-# Ormatura_project_mess
-messenger
+<div align="center">
+
+## Ormatura messenger SRC
+    клонировать сюда репозитории клиента и сервера
+
+</div>
