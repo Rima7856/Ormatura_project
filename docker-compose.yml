@@ -46,7 +46,7 @@ services:
       - "443:443"
     volumes:
       - /etc/letsencrypt:/etc/letsencrypt:ro
-      - ./nginx/html:/usr/share/nginx/html:ro
+      - ./nginx/html:/usr/share/nginx/html:cached
     depends_on:
       - ormatura_server
     restart: unless-stopped
