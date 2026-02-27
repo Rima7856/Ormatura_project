@@ -28,6 +28,8 @@ services:
     container_name: ormatura_client_bot
     depends_on:
       - ormatura_server
+    volumes:
+      - ./Ormatura_client/DATABASE_TG_BOT:/app/DATABASE_TG_BOT
     env_file:
       - ./Ormatura_client/.env
     environment:
