@@ -4,6 +4,8 @@ Client-programm-on-Android
 Ormatura_project.code-workspace
 .idea
 certs
+/nginx/conf.d/default.conf
+/nginx/html
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
