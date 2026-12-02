@@ -1,4 +1,27 @@
 services:
+  postgres:
+    image: postgres:16
+    container_name: ormatura_postgres
+    restart: unless-stopped
+    ports:
+     - "5432:5432"
+    environment:
+      POSTGRES_DB: ormatura
+      POSTGRES_USER: ormatura
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    networks:
+      - ormatura_network
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ormatura -d ormatura"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   ormatura_server:
     build:
       context: ./Ormatura_server
@@ -7,17 +30,20 @@ services:
     container_name: ormatura_server
     ports:
       - "8000:8000"
-    volumes:
-      - ./Ormatura_server/DATABASE_MESSENGER:/app/DATABASE_MESSENGER
     env_file:
       - ./Ormatura_server/.env
     restart: unless-stopped
     environment:
       - PYTHONUNBUFFERED=1
+      - DATABASE_URL=postgresql+asyncpg://ormatura:${POSTGRES_PASSWORD}@postgres:5432/ormatura
       - VIRTUAL_HOST=ormatura.ru, api.ormatura.ru
       - VIRTUAL_PORT=8000
       - LETSENCRYPT_HOST=ormatura.ru, api.ormatura.ru
       - LETSENCRYPT_EMAIL=romalexprokh@gmail.com
+
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks:
       - ormatura_network
 
@@ -58,6 +84,9 @@ services:
       - ormatura_network
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
+volumes:
+  postgres_data:
 
 networks:
   ormatura_network:
